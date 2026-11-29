@@ -1,0 +1,25 @@
+src/Framework/Attributes/DataProviderClosure.php
+  h_53f8f6db02589e 26-28,36
+  s_3fa50d87895df6::t_cdeccbe7015d77 35,37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0f1ebf8f1833d158138e3e02000639b93ba0d0ed",
+  "prompts": {},
+  "humans": {
+    "h_53f8f6db02589e": {
+      "author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  },
+  "sessions": {
+    "s_3fa50d87895df6": {
+      "agent_id": {
+        "tool": "github-copilot-jetbrains",
+        "id": "1795771814361",
+        "model": "unknown"
+      },
+      "human_author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
