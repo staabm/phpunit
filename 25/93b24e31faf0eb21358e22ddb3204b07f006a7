@@ -1,0 +1,19 @@
+phpstan.neon
+  s_d577c412f90960::t_17b0fda5f02cd3 6-9,14-15,71-104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2593b24e31faf0eb21358e22ddb3204b07f006a7",
+  "prompts": {},
+  "sessions": {
+    "s_d577c412f90960": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "53e62946-c046-4a80-b871-9500de290dd5",
+        "model": "unknown"
+      },
+      "human_author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
