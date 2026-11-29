@@ -777,6 +777,7 @@ final class Generators
      *
      * @param ValueGenerator<mixed>                                 $base
      * @param Closure(ValueGenerator<mixed>): ValueGenerator<mixed> $extend
+     * @param-immediately-invoked-callable $extend
      *
      * @throws InvalidGeneratorArgumentException
      * @throws ValueGeneratorNotSupportedException

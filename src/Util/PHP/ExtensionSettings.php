@@ -60,6 +60,7 @@ final class ExtensionSettings
      * reused.
      *
      * @param Closure(): list<string> $parameters returns the -d parameters (other than the ones for the settings returned by this method) that child processes are started with
+     * @param-immediately-invoked-callable $parameters
      *
      * @return list<non-empty-string>
      */
@@ -76,6 +77,7 @@ final class ExtensionSettings
 
     /**
      * @param Closure(): list<string> $parameters
+     * @param-immediately-invoked-callable $parameters
      *
      * @return list<non-empty-string>
      */

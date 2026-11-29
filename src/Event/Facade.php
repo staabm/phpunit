@@ -219,6 +219,7 @@ final class Facade implements EventCollector
      * forwarded rather than discarded.
      *
      * @param Closure(): void $run
+     * @param-immediately-invoked-callable $run
      *
      * @throws EventsAreAlreadyBeingCollectedException
      * @throws Throwable

@@ -205,6 +205,7 @@ final class EventAggregator
      * @param bool                 $passed             whether the property passed: a Test\Passed event is dispatched when the skeleton has no outcome, and the additional information of the skeleton is not reported
      * @param ?FalsificationReport $falsification      how the property was falsified, which is reported with a Test\PropertyFalsified event before the outcome and as part of its failure or error, null when it was not falsified
      * @param Closure(): void      $beforeFinished     dispatches events that precede the Test\Finished event
+     * @param-immediately-invoked-callable $beforeFinished
      * @param non-negative-int     $numberOfAssertions
      */
     public function dispatch(?EventCollection $skeleton, ?Code\Throwable $error, bool $passed, ?FalsificationReport $falsification, Closure $beforeFinished, int $numberOfAssertions): void

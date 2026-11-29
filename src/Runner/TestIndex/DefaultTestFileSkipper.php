@@ -91,6 +91,7 @@ final class DefaultTestFileSkipper implements TestFileSkipper
      *
      * @param non-empty-string $file
      * @param Closure(): T     $load
+     * @param-immediately-invoked-callable $load
      *
      * @throws Throwable
      *

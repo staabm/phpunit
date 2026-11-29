@@ -203,6 +203,9 @@ final class WorkerPool
      * @param callable(CompletedWorkUnit):void                         $onCompleted
      * @param callable(WorkUnit, EventCollection, string, string):void $onStreamedEvents
      * @param callable(WorkUnit): bool                                 $onCrashedUnitRetry
+     * @param-immediately-invoked-callable $onCompleted
+     * @param-immediately-invoked-callable $onStreamedEvents
+     * @param-immediately-invoked-callable $onCrashedUnitRetry
      */
     public function run(array $units, callable $onCompleted, callable $onStreamedEvents, callable $onCrashedUnitRetry): void
     {
@@ -435,6 +438,7 @@ final class WorkerPool
      * and discards the results of the crashed attempt that were buffered.
      *
      * @param callable(CompletedWorkUnit):void $onCompleted
+     * @param-immediately-invoked-callable $onCompleted
      *
      * @throws WorkerException
      */

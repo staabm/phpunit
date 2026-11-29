@@ -521,6 +521,7 @@ final class PropertyTestSuite extends IterativeTestSuite
 
     /**
      * @param Closure(GeneratorDeriver): ChoiceSource $source       creates the source of the choices of the example
+     * @param-immediately-invoked-callable $source
      * @param positive-int                            $timeLimit
      * @param bool                                    $exportValues whether the arguments, the drawn values, and the steps of the example are exported
      *

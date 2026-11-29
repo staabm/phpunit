@@ -392,6 +392,7 @@ final class PersistentWorker
      * completed unit.
      *
      * @param callable(WorkUnit, EventCollection, string, string):void $onStreamedEvents
+     * @param-immediately-invoked-callable $onStreamedEvents
      */
     public function poll(callable $onStreamedEvents): ?CompletedWorkUnit
     {
@@ -478,6 +479,7 @@ final class PersistentWorker
      * that finished before the worker was terminated are reported.
      *
      * @param callable(WorkUnit, EventCollection, string, string):void $onStreamedEvents
+     * @param-immediately-invoked-callable $onStreamedEvents
      */
     public function abort(callable $onStreamedEvents): WorkUnit
     {

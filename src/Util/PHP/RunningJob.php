@@ -429,6 +429,7 @@ final class RunningJob
      * waited for as wait() waits for it, and the callback is not invoked.
      *
      * @param callable(): void $whileRunning
+     * @param-immediately-invoked-callable $whileRunning
      */
     public function waitInvoking(callable $whileRunning): Result
     {

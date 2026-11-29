@@ -45,6 +45,7 @@ final readonly class TestRunnerLifecycle
     /**
      * @param ?list<non-empty-string> $selectedTests
      * @param callable(): void        $execution
+     * @param-immediately-invoked-callable $execution
      *
      * @throws RuntimeException
      */

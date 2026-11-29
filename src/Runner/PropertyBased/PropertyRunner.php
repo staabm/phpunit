@@ -670,6 +670,7 @@ final class PropertyRunner
      * handlers of the project instead of the ones of the caller.
      *
      * @param Closure(): ExampleResult $example
+     * @param-immediately-invoked-callable $example
      *
      * @throws AfterLastTestMethodFailedException
      * @throws Exception
@@ -700,6 +701,7 @@ final class PropertyRunner
      * time, for at least one second.
      *
      * @param Closure(): ExampleResult $example
+     * @param-immediately-invoked-callable $example
      */
     private function suspendingAlarmOfCaller(Closure $example): ExampleResult
     {

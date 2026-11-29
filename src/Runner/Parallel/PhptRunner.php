@@ -179,6 +179,7 @@ final class PhptRunner
      *
      * @param list<PhptWorkUnit>                                $units
      * @param callable(non-negative-int, EventCollection): void $onCompleted
+     * @param-immediately-invoked-callable $onCompleted
      */
     public function run(array $units, callable $onCompleted): void
     {

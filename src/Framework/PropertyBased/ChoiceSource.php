@@ -277,6 +277,7 @@ final class ChoiceSource
      * @param Closure(): bool $element draws an element and returns whether it
      *                                 was added to the collection, which it is
      *                                 not when it duplicates an earlier element
+     * @param-immediately-invoked-callable $element
      *
      * @throws ExampleRejectedException
      */

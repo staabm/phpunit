@@ -199,6 +199,7 @@ final readonly class ExampleRunner
      * @template T
      *
      * @param Closure(): T $callable
+     * @param-immediately-invoked-callable $callable
      *
      * @throws Throwable
      *
@@ -339,6 +340,7 @@ final readonly class ExampleRunner
      * wrong is reported in place of what the formatter should have returned.
      *
      * @param Closure(): array<non-empty-string, mixed> $arguments
+     * @param-immediately-invoked-callable $arguments
      *
      * @return ?non-empty-string
      */
@@ -358,6 +360,7 @@ final readonly class ExampleRunner
      * into the description of the example.
      *
      * @param Closure(): array<non-empty-string, mixed> $arguments
+     * @param-immediately-invoked-callable $arguments
      *
      * @return ?non-empty-string
      */
@@ -464,6 +467,8 @@ final readonly class ExampleRunner
     /**
      * @param Closure(): array<non-empty-string, mixed> $arguments returns the arguments that the formatter is called with, with the issues that are triggered meanwhile handled
      * @param Closure(Closure(): mixed): mixed          $call      calls the formatter with the issues that it triggers handled
+     * @param-immediately-invoked-callable $arguments
+     * @param-immediately-invoked-callable $call
      *
      * @return ?non-empty-string
      */
@@ -518,6 +523,7 @@ final readonly class ExampleRunner
      * @template T
      *
      * @param Closure(): T $callable
+     * @param-immediately-invoked-callable $callable
      *
      * @throws Throwable
      *
