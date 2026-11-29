@@ -1,0 +1,28 @@
+tests/unit/Runner/Receipt/InvocationBuilderTest.php
+  s_e3389cd5fee541::t_59d168c5a312dd 235
+tests/unit/Runner/CodeCoverageTest.php
+  s_e3389cd5fee541::t_59d168c5a312dd 98
+tests/unit/TextUI/Configuration/MergerTest.php
+  s_e3389cd5fee541::t_59d168c5a312dd 436,447,479,488,499,508,528,762,788,813,824,839,849
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d56f8f69ae4151a30dd70edc85cea45e38e0b819",
+  "prompts": {},
+  "humans": {
+    "h_53f8f6db02589e": {
+      "author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  },
+  "sessions": {
+    "s_e3389cd5fee541": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "d19e3ef4-f09b-4fc9-92a1-60254a1073f2",
+        "model": "unknown"
+      },
+      "human_author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
