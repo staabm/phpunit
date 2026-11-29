@@ -1,0 +1,14 @@
+tests/unit/Runner/TestImpactAnalysis/ExecutedFilesTest.php
+  h_53f8f6db02589e 27,33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2f8f69de27480761da65ed4d4006d03748cab532",
+  "prompts": {},
+  "humans": {
+    "h_53f8f6db02589e": {
+      "author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
