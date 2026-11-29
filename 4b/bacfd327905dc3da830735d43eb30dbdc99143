@@ -1,0 +1,25 @@
+tests/unit/Framework/Constraint/Equality/IsEqualTest.php
+  s_d577c412f90960::t_c0ccf330da6db0 390
+tests/unit/Framework/Constraint/Equality/IsEqualIgnoringCaseTest.php
+  s_d577c412f90960::t_c0ccf330da6db0 298
+tests/unit/Framework/Constraint/Equality/IsEqualWithDeltaTest.php
+  s_d577c412f90960::t_c0ccf330da6db0 197
+tests/unit/Framework/Constraint/Equality/IsEqualCanonicalizingTest.php
+  s_d577c412f90960::t_c0ccf330da6db0 321
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4bbacfd327905dc3da830735d43eb30dbdc99143",
+  "prompts": {},
+  "sessions": {
+    "s_d577c412f90960": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "53e62946-c046-4a80-b871-9500de290dd5",
+        "model": "unknown"
+      },
+      "human_author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
