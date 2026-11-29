@@ -1,0 +1,19 @@
+tests/unit/Runner/TestImpactAnalysis/ExecutionSettingsTest.php
+  s_d377873984917c::t_8fa3252ea244f1 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "43202601ea9f9041571d898a64e44e27b0847dbf",
+  "prompts": {},
+  "sessions": {
+    "s_d377873984917c": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "272162c9-2cb8-49df-af52-f8e53681bf80",
+        "model": "unknown"
+      },
+      "human_author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
