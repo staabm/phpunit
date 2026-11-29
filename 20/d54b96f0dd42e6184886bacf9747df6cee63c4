@@ -1,0 +1,54 @@
+src/Util/PHP/ExtensionSettings.php
+  s_677caa9aaa731f::t_9d5d99a5a3916a 63,80
+src/Framework/PropertyTestSuite.php
+  s_677caa9aaa731f::t_9d5d99a5a3916a 524
+src/Util/PHP/RunningJob.php
+  s_677caa9aaa731f::t_9d5d99a5a3916a 432
+src/TextUI/TestRunnerLifecycle.php
+  s_677caa9aaa731f::t_9d5d99a5a3916a 48
+src/Event/Facade.php
+  s_677caa9aaa731f::t_eea3165734cc66 222
+src/Framework/PropertyBased/ChoiceSource.php
+  s_677caa9aaa731f::t_a9f0cca1d2b074 280
+src/Framework/PropertyBased/EventAggregator.php
+  s_677caa9aaa731f::t_d9c37081e75f8c 208
+src/Framework/PropertyBased/ExampleRunner.php
+  s_677caa9aaa731f::t_482af70d3976a0 202,343,363,470-471,526
+src/Framework/PropertyBased/Generators.php
+  s_677caa9aaa731f::t_52ba8ac45e7c18 780
+src/Runner/Parallel/PersistentWorker.php
+  s_677caa9aaa731f::t_5e0dfb181a3301 395,482
+src/Runner/Parallel/PhptRunner.php
+  s_677caa9aaa731f::t_d740a334a7042a 182
+src/Runner/Parallel/WorkerPool.php
+  s_677caa9aaa731f::t_91efad66d6fe30 206-208,441
+src/Runner/PropertyBased/PropertyRunner.php
+  s_677caa9aaa731f::t_e4d4528be9a9a6 673,704
+src/Runner/TestIndex/DefaultTestFileSkipper.php
+  s_677caa9aaa731f::t_6fbd13fd8d8cbe 94
+src/Runner/TestIndex/NullTestFileSkipper.php
+  s_677caa9aaa731f::t_6c9efe2fd21e63 36
+src/Runner/TestIndex/TestFileSkipper.php
+  s_677caa9aaa731f::t_7cf9c9352885af 51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "20d54b96f0dd42e6184886bacf9747df6cee63c4",
+  "prompts": {},
+  "humans": {
+    "h_53f8f6db02589e": {
+      "author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  },
+  "sessions": {
+    "s_677caa9aaa731f": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "0448e55e-118f-414b-b9e1-aa6109048b11",
+        "model": "unknown"
+      },
+      "human_author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
