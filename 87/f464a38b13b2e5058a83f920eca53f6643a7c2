@@ -1,0 +1,14 @@
+tests/unit/Util/PropertyCheckedToStringMapperTest.php
+  h_53f8f6db02589e 159-164
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "87f464a38b13b2e5058a83f920eca53f6643a7c2",
+  "prompts": {},
+  "humans": {
+    "h_53f8f6db02589e": {
+      "author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
