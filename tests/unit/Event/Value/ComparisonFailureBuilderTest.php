@@ -140,6 +140,7 @@ EOT,
     {
         $comparisonFailure = ComparisonFailureBuilder::from($exception);
 
+        $this->assertNotNull($comparisonFailure);
         $this->assertSame($expected, $comparisonFailure->expected());
         $this->assertSame($actual, $comparisonFailure->actual());
         $this->assertSame($diff, $comparisonFailure->diff());
