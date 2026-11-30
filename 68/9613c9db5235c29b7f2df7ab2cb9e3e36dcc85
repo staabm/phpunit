@@ -1,0 +1,24 @@
+tests/unit/Event/Emitter/DispatchingEmitterTest.php
+  s_4172405cdd6c62::t_70ed3ac66d6265 143-146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "689613c9db5235c29b7f2df7ab2cb9e3e36dcc85",
+  "prompts": {},
+  "humans": {
+    "h_53f8f6db02589e": {
+      "author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  },
+  "sessions": {
+    "s_4172405cdd6c62": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "3c582a04-acb9-421e-9750-2331f0d81eed",
+        "model": "unknown"
+      },
+      "human_author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
