@@ -1,0 +1,24 @@
+tests/unit/Event/Value/ComparisonFailureBuilderTest.php
+  s_4172405cdd6c62::t_a29debf8e9e6e6 143
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "328c405bf4f4d8eb9fc7edea268dc6f5f92dc93a",
+  "prompts": {},
+  "humans": {
+    "h_53f8f6db02589e": {
+      "author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  },
+  "sessions": {
+    "s_4172405cdd6c62": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "3c582a04-acb9-421e-9750-2331f0d81eed",
+        "model": "unknown"
+      },
+      "human_author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
