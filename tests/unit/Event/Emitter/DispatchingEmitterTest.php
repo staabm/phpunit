@@ -140,7 +140,10 @@ final class DispatchingEmitterTest extends Framework\TestCase
 
         $emitter->applicationStarted();
 
-        $this->assertSame(getmypid(), $subscriber->lastRecordedEvent()->telemetryInfo()->processId());
+        $event = $subscriber->lastRecordedEvent();
+
+        $this->assertNotNull($event);
+        $this->assertSame(getmypid(), $event->telemetryInfo()->processId());
     }
 
     #[TestDox('testRunnerStartedStaticAnalysisForCodeCoverage() emits TestRunner\StaticAnalysisForCodeCoverageStarted event')]
