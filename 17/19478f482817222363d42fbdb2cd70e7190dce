@@ -1,0 +1,14 @@
+tests/unit/Util/PHP/JobTest.php
+  h_53f8f6db02589e 42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1719478f482817222363d42fbdb2cd70e7190dce",
+  "prompts": {},
+  "humans": {
+    "h_53f8f6db02589e": {
+      "author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
