@@ -1,0 +1,191 @@
+phpstan-tests.neon
+  s_3fa50d87895df6::t_d2af0bfec7fc0c 4
+tools/.phpstan/composer.json
+  s_598af136a5d086::t_2b06a4c53db436 6-7
+tools/.phpstan/composer.lock
+  s_598af136a5d086::t_3d38885386d8c2 7,170-171,174-175,179-180,184,186,188-190,194,196-211,213,215-216,218-219,338-396
+tools/.phpstan/vendor/composer/autoload_classmap.php
+  s_598af136a5d086::t_a1b9c7a211a672 10-30
+tools/.phpstan/vendor/composer/autoload_psr4.php
+  s_598af136a5d086::t_7f57e83929e653 9
+tools/.phpstan/vendor/composer/autoload_static.php
+  s_598af136a5d086::t_93dfe397dd8ad0 29-30,44-64
+tools/.phpstan/vendor/composer/installed.json
+  s_598af136a5d086::t_0f382da85515d0 169-171,174-175,179-180,184,186-188,191-193,197,199-214,216,218-219,221,346-407,469,472
+tools/.phpstan/vendor/composer/installed.php
+  s_598af136a5d086::t_ccdda10308b0f3 6,16,40-45,67-75
+tools/.phpstan/vendor/phar-io/version/CHANGELOG.md
+  s_598af136a5d086::t_c4e88cb77e2feb 1-142
+tools/.phpstan/vendor/phar-io/version/LICENSE
+  s_598af136a5d086::t_16759c1e164853 1-29
+tools/.phpstan/vendor/phar-io/version/README.md
+  s_598af136a5d086::t_7af382e79be7dc 1-61
+tools/.phpstan/vendor/phar-io/version/composer.json
+  s_598af136a5d086::t_356e2a7289fe1b 2-9,11-14,16-19,21-32,34
+tools/.phpstan/vendor/phar-io/version/src/BuildMetaData.php
+  s_598af136a5d086::t_20fe45423ee0cb 1-28
+tools/.phpstan/vendor/phar-io/version/src/PreReleaseSuffix.php
+  s_598af136a5d086::t_468ba8bf8415bb 1-82
+tools/.phpstan/vendor/phar-io/version/src/Version.php
+  s_598af136a5d086::t_f941ebf6f59e2a 1-208
+tools/.phpstan/vendor/phar-io/version/src/VersionConstraintParser.php
+  s_598af136a5d086::t_ead840c6270afe 1-115
+tools/.phpstan/vendor/phar-io/version/src/VersionConstraintValue.php
+  s_598af136a5d086::t_a4eb77111abd38 1-88
+tools/.phpstan/vendor/phar-io/version/src/VersionNumber.php
+  s_598af136a5d086::t_e032599693c6cc 1-28
+tools/.phpstan/vendor/phar-io/version/src/constraints/AbstractVersionConstraint.php
+  s_598af136a5d086::t_5c2a4e1ca2e00b 1-23
+tools/.phpstan/vendor/phar-io/version/src/constraints/AndVersionConstraintGroup.php
+  s_598af136a5d086::t_23566dc5072077 1-34
+tools/.phpstan/vendor/phar-io/version/src/constraints/AnyVersionConstraint.php
+  s_598af136a5d086::t_258209d7b31ef2 1-20
+tools/.phpstan/vendor/phar-io/version/src/constraints/ExactVersionConstraint.php
+  s_598af136a5d086::t_cc277b5c7a8a57 1-22
+tools/.phpstan/vendor/phar-io/version/src/constraints/GreaterThanOrEqualToVersionConstraint.php
+  s_598af136a5d086::t_bbcf99a1615350 1-26
+tools/.phpstan/vendor/phar-io/version/src/constraints/OrVersionConstraintGroup.php
+  s_598af136a5d086::t_591c5b332c69df 1-35
+tools/.phpstan/vendor/phar-io/version/src/constraints/SpecificMajorAndMinorVersionConstraint.php
+  s_598af136a5d086::t_9cb900838ab93c 1-33
+tools/.phpstan/vendor/phar-io/version/src/constraints/SpecificMajorVersionConstraint.php
+  s_598af136a5d086::t_95b83cb19f3576 1-25
+tools/.phpstan/vendor/phar-io/version/src/constraints/VersionConstraint.php
+  s_598af136a5d086::t_a1c372eacde17d 1-16
+tools/.phpstan/vendor/phar-io/version/src/exceptions/Exception.php
+  s_598af136a5d086::t_449c1f5dc89534 1-15
+tools/.phpstan/vendor/phar-io/version/src/exceptions/InvalidPreReleaseSuffixException.php
+  s_598af136a5d086::t_6a9a82967a72b3 1-5
+tools/.phpstan/vendor/phar-io/version/src/exceptions/InvalidVersionException.php
+  s_598af136a5d086::t_0759815cf54139 1-5
+tools/.phpstan/vendor/phar-io/version/src/exceptions/NoBuildMetaDataException.php
+  s_598af136a5d086::t_e3c44e9badcd50 1-5
+tools/.phpstan/vendor/phar-io/version/src/exceptions/NoPreReleaseSuffixException.php
+  s_598af136a5d086::t_6ab5eb0c52968e 1-5
+tools/.phpstan/vendor/phar-io/version/src/exceptions/UnsupportedVersionConstraintException.php
+  s_598af136a5d086::t_746d8129074448 1-13
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/LICENSE
+  s_598af136a5d086::t_ae8d5c0515cecc 3-4,23
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/README.md
+  s_598af136a5d086::t_859d6949c7b6a6 1-107
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/composer.json
+  s_598af136a5d086::t_964ed5227805f5 1-48
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/e2e/composer-version/.gitignore
+  s_598af136a5d086::t_4a439e19532736 1-2
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/e2e/composer-version/composer.json
+  s_598af136a5d086::t_5abec7d729f4d3 1-20
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/e2e/composer-version/phpstan.neon
+  s_598af136a5d086::t_bc498fa6a7070b 1-5
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/e2e/composer-version/test.php
+  s_598af136a5d086::t_303897bdd9f590 1-34
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/extension.neon
+  s_598af136a5d086::t_3a7f8b9f829d68 1-95
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/rules.neon
+  s_598af136a5d086::t_fdbb23de996be1 1-54
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/PhpDoc/PHPUnit/MockObjectTypeNodeResolverExtension.php
+  s_598af136a5d086::t_f6923d9a9e7ce5 1-85
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/AnnotationHelper.php
+  s_598af136a5d086::t_baa01ff36bc529 1-61
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/AssertEmptyIsDiscouragedRule.php
+  s_598af136a5d086::t_e572046322f9a2 1-132
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/AssertEqualsIsDiscouragedRule.php
+  s_598af136a5d086::t_9b021ad480b969 1-91
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/AssertRuleHelper.php
+  s_598af136a5d086::t_d25162070a0c53 1-62
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/AssertSameBooleanExpectedRule.php
+  s_598af136a5d086::t_17be8388372947 1-98
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/AssertSameNullExpectedRule.php
+  s_598af136a5d086::t_3d15b4006ce375 1-84
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/AssertSameWithCountRule.php
+  s_598af136a5d086::t_3a0682017d0ac6 1-187
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/AttributeRequiresPhpVersionRule.php
+  s_598af136a5d086::t_1e309a1f46feb9 3-10,13,15,18-20,22-29,31-34,36,38-55
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/AttributeVersionRequirementHelper.php
+  s_598af136a5d086::t_2e7d766729fe0a 1-323
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/ClassAttributeRequiresPhpVersionRule.php
+  s_598af136a5d086::t_e627192e5db685 1-49
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/ClassCoversExistsRule.php
+  s_598af136a5d086::t_21825ef94a3e7f 1-91
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/ClassMethodCoversExistsRule.php
+  s_598af136a5d086::t_f31bc66de2e575 1-113
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/CoversHelper.php
+  s_598af136a5d086::t_768f89682965dc 1-132
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/DataProviderDataRule.php
+  s_598af136a5d086::t_bf266b254ae185 1-263
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/DataProviderDeclarationRule.php
+  s_598af136a5d086::t_c8e3ab21afa2e3 1-78
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/DataProviderHelper.php
+  s_598af136a5d086::t_5ff321c98053a9 1-401
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/DataProviderHelperFactory.php
+  s_598af136a5d086::t_371b16aa07a5f9 1,3,5-7,9-10,12,14,16,18,20-31,33-36
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/EmptyDataProviderRule.php
+  s_598af136a5d086::t_1878df5d92eb7c 1-109
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/MockMethodCallRule.php
+  s_598af136a5d086::t_d49a93d4bdcefb 1-107
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/NoMissingSpaceInClassAnnotationRule.php
+  s_598af136a5d086::t_a68eef9031ffda 1-48
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/NoMissingSpaceInMethodAnnotationRule.php
+  s_598af136a5d086::t_a33382b8c5b5df 1-48
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/PHPUnitVersion.php
+  s_598af136a5d086::t_44cdbf9ef915e4 1-112
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/PHPUnitVersionDetector.php
+  s_598af136a5d086::t_f7c27a12c70ac4 1-50
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/ShouldCallParentMethodsRule.php
+  s_598af136a5d086::t_4b6f5c3c01153f 3-16,18,21,23-26,29-32,34-39,41-47,49-52,54,56-61,63-66,68-71,73-75,77-79,81-84,86-99,103,105,107-112,115-122,124-125,128-129,131-134,137-138,141-142,144-153,155-156,158-159,161-166,169-173,175-177,179,182,184-185,187
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Rules/PHPUnit/TestMethodsHelper.php
+  s_598af136a5d086::t_ae9746da0a36be 1-119
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Type/PHPUnit/Assert/AssertFunctionTypeSpecifyingExtension.php
+  s_598af136a5d086::t_8d1e8e5e915530 1-64
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Type/PHPUnit/Assert/AssertMethodTypeSpecifyingExtension.php
+  s_598af136a5d086::t_29f6a82dd66938 1-56
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Type/PHPUnit/Assert/AssertStaticMethodTypeSpecifyingExtension.php
+  s_598af136a5d086::t_06a74c5201ce6f 1-56
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Type/PHPUnit/Assert/AssertTypeSpecifyingExtensionHelper.php
+  s_598af136a5d086::t_e2475f6c9ccee1 1-335
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Type/PHPUnit/DataProviderReturnTypeIgnoreExtension.php
+  s_598af136a5d086::t_42f03dd5c45857 1-60
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Type/PHPUnit/DynamicCallToAssertionIgnoreExtension.php
+  s_598af136a5d086::t_d37ebc0cf6476f 1-49
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Type/PHPUnit/MockBuilderDynamicReturnTypeExtension.php
+  s_598af136a5d086::t_b63cc73ffa2630 1-39
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/src/Type/PHPUnit/MockForIntersectionDynamicReturnTypeExtension.php
+  s_598af136a5d086::t_e1074dc32914f8 1-91
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/stubs/Assert.stub
+  s_598af136a5d086::t_0df46bee8d3b64 1-13
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/stubs/AssertionFailedError.stub
+  s_598af136a5d086::t_bab608ffd18f78 1-8
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/stubs/ExpectationFailedException.stub
+  s_598af136a5d086::t_aa6f1124f2e1e9 1-8
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/stubs/MockBuilder.stub
+  s_598af136a5d086::t_d1434648fac496 1-29
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/stubs/MockObject.stub
+  s_598af136a5d086::t_33c2f780f95be4 1-8
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/stubs/Stub.stub
+  s_598af136a5d086::t_058aaa43790fca 1-8
+tools/.phpstan/vendor/phpstan/phpstan-phpunit/stubs/TestCase.stub
+  s_598af136a5d086::t_ee6d5971d8838d 1-81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0523b9f338717fafc7256b0f18b1c0bf8d3ecb23",
+  "prompts": {},
+  "sessions": {
+    "s_3fa50d87895df6": {
+      "agent_id": {
+        "tool": "github-copilot-jetbrains",
+        "id": "1795771814361",
+        "model": "unknown"
+      },
+      "human_author": "Markus Staab <markus.staab@redaxo.de>"
+    },
+    "s_598af136a5d086": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "ce0a1576-cb63-4a04-b9cb-421a5df7d778",
+        "model": "unknown"
+      },
+      "human_author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
