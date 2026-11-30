@@ -1,0 +1,27 @@
+phpstan-tests.neon
+  s_147337dcd9d075::t_184d492ec84f9d 1-4,7-11,18-43
+  s_147337dcd9d075::t_adbed793aa6685 16-17
+  s_147337dcd9d075::t_c8edc0ef329e53 5-6,12,14-15
+  s_147337dcd9d075::t_aa7d0f106f7af5 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f1378c8c96632b6de4273449d07ae71f4b616b95",
+  "prompts": {},
+  "humans": {
+    "h_53f8f6db02589e": {
+      "author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  },
+  "sessions": {
+    "s_147337dcd9d075": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "5e922978-abeb-4f27-b545-3e36e6b57c19",
+        "model": "unknown"
+      },
+      "human_author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
