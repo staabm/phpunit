@@ -1,0 +1,16 @@
+tests/unit/Event/Emitter/DispatchingEmitterTest.php
+  h_53f8f6db02589e 143-145
+tests/unit/Event/Value/ComparisonFailureBuilderTest.php
+  h_53f8f6db02589e 148
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9cd1dfad35ac5251cfddb39453cb23dc8190e113",
+  "prompts": {},
+  "humans": {
+    "h_53f8f6db02589e": {
+      "author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
