@@ -1,0 +1,33 @@
+tests/unit/Framework/Assert/assertArraysAreEqualIgnoringOrderTest.php
+  s_9209f90344659a::t_45937b5e27741f 459-461
+tests/unit/Framework/Assert/assertArraysAreEqualTest.php
+  s_9209f90344659a::t_2c9e4dfc566009 412-414
+tests/unit/Framework/Assert/assertArraysAreIdenticalIgnoringOrderTest.php
+  s_9209f90344659a::t_dc7017787b3fc9 462-464
+tests/unit/Framework/Assert/assertArraysAreIdenticalTest.php
+  s_9209f90344659a::t_596083bb651593 399-401
+tests/unit/Framework/Assert/assertArraysHaveEqualValuesIgnoringOrderTest.php
+  s_9209f90344659a::t_4a6976f8adb636 343-345
+tests/unit/Framework/Assert/assertArraysHaveEqualValuesTest.php
+  s_9209f90344659a::t_4fb5ea61cbc116 346-348
+tests/unit/Framework/Assert/assertArraysHaveIdenticalValuesIgnoringOrderTest.php
+  s_9209f90344659a::t_3958fd096f31b8 418-420
+tests/unit/Framework/Assert/assertArraysHaveIdenticalValuesTest.php
+  s_9209f90344659a::t_d77ef2aa6b72cc 412-414
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "72ad173bef713066a7df4effe10e81bb1f6a0cea",
+  "prompts": {},
+  "sessions": {
+    "s_9209f90344659a": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "30c127db-acb7-4fdd-b39f-ee4e74a3dc58",
+        "model": "unknown"
+      },
+      "human_author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
