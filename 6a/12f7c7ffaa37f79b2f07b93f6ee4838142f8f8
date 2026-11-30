@@ -1,0 +1,47 @@
+.github/workflows/ci.yaml
+  s_3fa50d87895df6::t_c684d89bd5832a 202
+  h_53f8f6db02589e 199
+  h_53f8f6db02589e 200-201
+phpstan-tests.neon
+  s_147337dcd9d075::t_184d492ec84f9d 1,4-5,8-12,19-44
+  s_147337dcd9d075::t_adbed793aa6685 17-18
+  h_53f8f6db02589e 2-3
+  s_147337dcd9d075::t_c8edc0ef329e53 6-7,13,15-16
+  s_147337dcd9d075::t_aa7d0f106f7af5 14
+phpstan.neon
+  s_3fa50d87895df6::t_2ebc109190976c 66
+  s_3fa50d87895df6::t_6651c6e27f5a3c 64,67
+  s_3fa50d87895df6::t_3f612760dd15d4 63
+  s_3fa50d87895df6::t_ba9a84edc39053 68
+phpstan-tests-baseline.neon
+  h_53f8f6db02589e 1-1249
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6a12f7c7ffaa37f79b2f07b93f6ee4838142f8f8",
+  "prompts": {},
+  "humans": {
+    "h_53f8f6db02589e": {
+      "author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  },
+  "sessions": {
+    "s_147337dcd9d075": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "5e922978-abeb-4f27-b545-3e36e6b57c19",
+        "model": "unknown"
+      },
+      "human_author": null
+    },
+    "s_3fa50d87895df6": {
+      "agent_id": {
+        "tool": "github-copilot-jetbrains",
+        "id": "1795771814361",
+        "model": "unknown"
+      },
+      "human_author": null
+    }
+  }
+}
