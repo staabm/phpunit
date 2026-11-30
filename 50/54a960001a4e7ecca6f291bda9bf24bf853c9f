@@ -1,0 +1,24 @@
+tests/unit/Framework/Constraint/Operator/LogicalNotTest.php
+  s_1d28e89ceca0ea::t_77d74ed4fbe3b3 18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5054a960001a4e7ecca6f291bda9bf24bf853c9f",
+  "prompts": {},
+  "humans": {
+    "h_53f8f6db02589e": {
+      "author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  },
+  "sessions": {
+    "s_1d28e89ceca0ea": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "ad6641c9-5d3d-4c1a-b0df-fe74ff582616",
+        "model": "unknown"
+      },
+      "human_author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
