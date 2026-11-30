@@ -1,0 +1,22 @@
+tests/unit/Framework/PhptRepeatTestSuiteTest.php
+  s_4172405cdd6c62::t_68d5e578c44554 104-108
+tests/unit/Framework/PropertyBased/GeneratorsTest.php
+  s_4172405cdd6c62::t_68d5e578c44554 1126-1133
+  s_4172405cdd6c62::t_7c73e59b519b11 1134
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2214f2acefc4ed7c29a39174118eb94c777e27de",
+  "prompts": {},
+  "sessions": {
+    "s_4172405cdd6c62": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "3c582a04-acb9-421e-9750-2331f0d81eed",
+        "model": "unknown"
+      },
+      "human_author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
