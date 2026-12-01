@@ -1,5 +1,7 @@
 tests/unit/Event/Emitter/DispatchingEmitterTest.php
   s_598af136a5d086::t_ab9c343571093a 143-145
+phpstan-tests-baseline.neon
+  s_e1d0e9156004b2::t_626c41fe49b868 16,19-31
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -11,6 +13,14 @@ tests/unit/Event/Emitter/DispatchingEmitterTest.php
       "agent_id": {
         "tool": "github-copilot-cli",
         "id": "ce0a1576-cb63-4a04-b9cb-421a5df7d778",
+        "model": "unknown"
+      },
+      "human_author": "Markus Staab <markus.staab@redaxo.de>"
+    },
+    "s_e1d0e9156004b2": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "523e1fc9-deee-461c-bc76-acf7d75022d8",
         "model": "unknown"
       },
       "human_author": "Markus Staab <markus.staab@redaxo.de>"
