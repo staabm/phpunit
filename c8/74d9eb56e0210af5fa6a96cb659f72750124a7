@@ -1,0 +1,18 @@
+tests/unit/Framework/ExecutionOrderDependencyTest.php
+  h_53f8f6db02589e 20
+tests/unit/Framework/TestCaseTest.php
+  h_53f8f6db02589e 25
+tests/unit/Runner/Filter/ExcludeNameFilterIteratorTest.php
+  h_53f8f6db02589e 25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c874d9eb56e0210af5fa6a96cb659f72750124a7",
+  "prompts": {},
+  "humans": {
+    "h_53f8f6db02589e": {
+      "author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
