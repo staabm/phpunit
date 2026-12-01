@@ -1,0 +1,23 @@
+tests/unit/Runner/Filter/ExcludeNameFilterIteratorTest.php
+  s_e9e815a8a336eb::t_f6e8ff7cfebb1e 21
+tests/unit/Framework/TestCaseTest.php
+  s_e9e815a8a336eb::t_f6e8ff7cfebb1e 21
+tests/unit/Framework/ExecutionOrderDependencyTest.php
+  s_e9e815a8a336eb::t_f6e8ff7cfebb1e 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "47669eee81e59c7a112ce1f0fe87a0e8cbbc4527",
+  "prompts": {},
+  "sessions": {
+    "s_e9e815a8a336eb": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "6400484b-d768-4a91-ac3c-357e8102713d",
+        "model": "unknown"
+      },
+      "human_author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
