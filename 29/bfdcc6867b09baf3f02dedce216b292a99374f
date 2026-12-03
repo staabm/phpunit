@@ -1,0 +1,42 @@
+phpstan-tests-baseline.neon
+  h_53f8f6db02589e 396,402
+tests/unit/Event/Value/Runtime/PHPTest.php
+  h_53f8f6db02589e 67
+tests/unit/Event/Value/Test/TestMethodBuilderTest.php
+  h_53f8f6db02589e 33
+tests/unit/Event/Value/TestSuite/TestSuiteBuilderTest.php
+  h_53f8f6db02589e 37,50
+tests/unit/Framework/PropertyBased/GeneratorsTest.php
+  h_53f8f6db02589e 482-485,559-560,567,573,632,971-974,1091-1092,1129,1248-1249,1375-1378,1423,1498,1783,2042
+tests/unit/Framework/PropertyBased/PropertyDefinitionBuilderTest.php
+  h_53f8f6db02589e 406
+tests/unit/Framework/PropertyBased/StateMachine/StateMachineDefinitionBuilderTest.php
+  h_53f8f6db02589e 594,645
+tests/unit/Framework/TestCaseTest.php
+  h_53f8f6db02589e 71
+tests/unit/Metadata/Parser/AttributeParserTestCase.php
+  h_53f8f6db02589e 1065
+tests/unit/Runner/Phpt/TestCaseTest.php
+  h_53f8f6db02589e 37,44
+tests/unit/TextUI/Configuration/TestSuiteBuilderTest.php
+  h_53f8f6db02589e 73,100,128
+tests/unit/TextUI/Configuration/Value/ConstantTest.php
+  h_53f8f6db02589e 32
+tests/unit/TextUI/Configuration/Xml/GeneratorTest.php
+  h_53f8f6db02589e 28
+tests/unit/TextUI/Configuration/Xml/TestSuiteMapperTest.php
+  h_53f8f6db02589e 89,110,127,145,201,235,294
+tests/unit/Util/JsonTest.php
+  h_53f8f6db02589e 66,69,77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "29bfdcc6867b09baf3f02dedce216b292a99374f",
+  "prompts": {},
+  "humans": {
+    "h_53f8f6db02589e": {
+      "author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
