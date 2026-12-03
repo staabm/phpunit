@@ -1,0 +1,25 @@
+phpstan-tests.neon
+  s_3fa50d87895df6::t_aa0fe7593278ca 25
+  s_3fa50d87895df6::t_9def82308f12af 24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d668eaae0b7b6ea977ddb5704a6f5d0870828f94",
+  "prompts": {},
+  "humans": {
+    "h_53f8f6db02589e": {
+      "author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  },
+  "sessions": {
+    "s_3fa50d87895df6": {
+      "agent_id": {
+        "tool": "github-copilot-jetbrains",
+        "id": "1795771814361",
+        "model": "unknown"
+      },
+      "human_author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
