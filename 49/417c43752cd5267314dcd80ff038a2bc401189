@@ -1,0 +1,19 @@
+src/Runner/CodeCoverage.php
+  s_b8c0a8df1f1cd7::t_a8d87468b7f52d 390
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "49417c43752cd5267314dcd80ff038a2bc401189",
+  "prompts": {},
+  "sessions": {
+    "s_b8c0a8df1f1cd7": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "e0524f58-847d-4526-b37f-d41e9d1e3931",
+        "model": "unknown"
+      },
+      "human_author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
