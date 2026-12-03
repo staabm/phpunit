@@ -1,0 +1,14 @@
+tools/.phpstan/composer.json
+  h_53f8f6db02589e 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9cb257a4a43123efbd68d4ad2bd8aaef7b53e994",
+  "prompts": {},
+  "humans": {
+    "h_53f8f6db02589e": {
+      "author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
