@@ -1,0 +1,19 @@
+tests/unit/Framework/Assert/assertIsObjectTest.php
+  s_d52ebdaacb644f::t_8dd04b696fe035 63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d2e3975bfa83aba0d85c37a788247dee086a962b",
+  "prompts": {},
+  "sessions": {
+    "s_d52ebdaacb644f": {
+      "agent_id": {
+        "tool": "github-copilot-jetbrains",
+        "id": "1797433532321",
+        "model": "unknown"
+      },
+      "human_author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
