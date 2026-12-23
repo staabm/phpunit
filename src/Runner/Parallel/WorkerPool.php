@@ -16,7 +16,6 @@ use function spl_object_id;
 use function strpos;
 use function substr;
 use function usleep;
-use PHPUnit\Event\EventCollection;
 use PHPUnit\Event\Facade as EventFacade;
 
 /**
@@ -114,7 +113,7 @@ final class WorkerPool
     private $onCompleted;
 
     /**
-     * @var ?callable(WorkUnit, EventCollection, string, string):void
+     * @var ?callable(WorkUnit, SerializedEventCollection, string, string):void
      */
     private $onStreamedEvents;
 
@@ -221,10 +220,10 @@ final class WorkerPool
      * finished unit. The events of a unit are always delivered before its
      * completion.
      *
-     * @param list<WorkUnit>                                           $units
-     * @param callable(CompletedWorkUnit):void                         $onCompleted
-     * @param callable(WorkUnit, EventCollection, string, string):void $onStreamedEvents
-     * @param callable(WorkUnit): bool                                 $onCrashedUnitRetry
+     * @param list<WorkUnit>                                                     $units
+     * @param callable(CompletedWorkUnit):void                                   $onCompleted
+     * @param callable(WorkUnit, SerializedEventCollection, string, string):void $onStreamedEvents
+     * @param callable(WorkUnit): bool                                           $onCrashedUnitRetry
      */
     public function run(array $units, callable $onCompleted, callable $onStreamedEvents, callable $onCrashedUnitRetry): void
     {
@@ -252,11 +251,11 @@ final class WorkerPool
      * nothing is run alongside them elsewhere is the caller's responsibility
      * (see hasUnfinishedExclusiveUnits()).
      *
-     * @param list<WorkUnit>                                           $units
-     * @param callable(CompletedWorkUnit):void                         $onCompleted
-     * @param callable(WorkUnit, EventCollection, string, string):void $onStreamedEvents
-     * @param callable(WorkUnit): bool                                 $onCrashedUnitRetry
-     * @param list<WorkUnit>                                           $exclusiveUnits
+     * @param list<WorkUnit>                                                     $units
+     * @param callable(CompletedWorkUnit):void                                   $onCompleted
+     * @param callable(WorkUnit, SerializedEventCollection, string, string):void $onStreamedEvents
+     * @param callable(WorkUnit): bool                                           $onCrashedUnitRetry
+     * @param list<WorkUnit>                                                     $exclusiveUnits
      */
     public function begin(array $units, callable $onCompleted, callable $onStreamedEvents, callable $onCrashedUnitRetry, array $exclusiveUnits = []): void
     {
@@ -762,7 +761,7 @@ final class WorkerPool
 
         foreach ($this->busyWorkers() as $worker) {
             $completed = $worker->poll(
-                static function (WorkUnit $unit, EventCollection $events): void
+                static function (WorkUnit $unit, SerializedEventCollection $events): void
                 {
                 },
             );

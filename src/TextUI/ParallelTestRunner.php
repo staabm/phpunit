@@ -41,6 +41,7 @@ use PHPUnit\Runner\Parallel\PhptWorkUnit;
 use PHPUnit\Runner\Parallel\ProcessBudget;
 use PHPUnit\Runner\Parallel\ResultAggregator;
 use PHPUnit\Runner\Parallel\Scheduler;
+use PHPUnit\Runner\Parallel\SerializedEventCollection;
 use PHPUnit\Runner\Parallel\TestClassWorkUnit;
 use PHPUnit\Runner\Parallel\WorkerException;
 use PHPUnit\Runner\Parallel\WorkerPool;
@@ -510,7 +511,7 @@ final class ParallelTestRunner
                 {
                     $aggregator->add($completed);
                 },
-                static function (WorkUnit $unit, Event\EventCollection $events, string $output, string $errorOutput) use ($aggregator): void
+                static function (WorkUnit $unit, SerializedEventCollection $events, string $output, string $errorOutput) use ($aggregator): void
                 {
                     $aggregator->addStreamedEvents($unit->index(), $events, $output, $errorOutput);
                 },

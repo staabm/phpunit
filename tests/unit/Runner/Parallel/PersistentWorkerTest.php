@@ -69,7 +69,7 @@ final class PersistentWorkerTest extends TestCase
      * The events streamed by the worker while the most recently run unit was
      * still running, one collection per frame, in arrival order.
      *
-     * @var list<EventCollection>
+     * @var list<SerializedEventCollection>
      */
     private array $streamedEvents = [];
 
@@ -332,7 +332,7 @@ final class PersistentWorkerTest extends TestCase
         $this->streamedEvents = [];
 
         $completed = $worker->poll(
-            function (WorkUnit $unit, EventCollection $events): void
+            function (WorkUnit $unit, SerializedEventCollection $events): void
             {
                 $this->streamedEvents[] = $events;
             },
@@ -413,7 +413,7 @@ final class PersistentWorkerTest extends TestCase
 
         while (true) {
             $completed = $worker->poll(
-                static function (WorkUnit $unit, EventCollection $events, string $outputBeforeEvents, string $errorOutputBeforeEvents) use (&$output, &$errorOutput): void
+                static function (WorkUnit $unit, SerializedEventCollection $events, string $outputBeforeEvents, string $errorOutputBeforeEvents) use (&$output, &$errorOutput): void
                 {
                     $output[]      = $outputBeforeEvents;
                     $errorOutput[] = $errorOutputBeforeEvents;
@@ -484,7 +484,7 @@ final class PersistentWorkerTest extends TestCase
             ),
         );
 
-        $collect = function (WorkUnit $unit, EventCollection $events): void
+        $collect = function (WorkUnit $unit, SerializedEventCollection $events): void
         {
             $this->streamedEvents[] = $events;
         };
@@ -626,7 +626,7 @@ final class PersistentWorkerTest extends TestCase
         $this->streamedEvents = [];
 
         $aborted = $worker->abort(
-            function (WorkUnit $unit, EventCollection $events): void
+            function (WorkUnit $unit, SerializedEventCollection $events): void
             {
                 $this->streamedEvents[] = $events;
             },
@@ -667,7 +667,7 @@ final class PersistentWorkerTest extends TestCase
         while ($this->streamedEvents === []) {
             $this->assertNull(
                 $worker->poll(
-                    function (WorkUnit $unit, EventCollection $events): void
+                    function (WorkUnit $unit, SerializedEventCollection $events): void
                     {
                         $this->streamedEvents[] = $events;
                     },
@@ -799,7 +799,7 @@ final class PersistentWorkerTest extends TestCase
 
         while (true) {
             $completed = $worker->poll(
-                function (WorkUnit $unit, EventCollection $events): void
+                function (WorkUnit $unit, SerializedEventCollection $events): void
                 {
                     $this->streamedEvents[] = $events;
                 },
@@ -853,7 +853,11 @@ final class PersistentWorkerTest extends TestCase
     {
         $events = [];
 
-        foreach ($this->streamedEvents as $collection) {
+        foreach ($this->streamedEvents as $serializedEvents) {
+            $collection = $serializedEvents->events();
+
+            $this->assertNotNull($collection);
+
             foreach ($collection as $event) {
                 $events[] = $event;
             }
@@ -901,7 +905,11 @@ final class PersistentWorkerTest extends TestCase
 
     private function streamedEventsContainAFinishedTest(): bool
     {
-        foreach ($this->streamedEvents as $collection) {
+        foreach ($this->streamedEvents as $serializedEvents) {
+            $collection = $serializedEvents->events();
+
+            $this->assertNotNull($collection);
+
             if ($this->eventsContainAFinishedTest($collection->asArray())) {
                 return true;
             }

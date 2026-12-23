@@ -11,11 +11,9 @@ namespace PHPUnit\Runner\Parallel;
 
 use function is_int;
 use function pack;
-use function serialize;
 use function strlen;
 use function substr;
 use function unpack;
-use function unserialize;
 use PHPUnit\Event\EventCollection;
 use PHPUnit\Framework\TestRunner\ChildProcessResultEnvelope;
 
@@ -71,7 +69,7 @@ final class EventStream
             return '';
         }
 
-        $payload = $nonce . pack('JJ', $outputLength, $errorOutputLength) . serialize($events);
+        $payload = $nonce . pack('JJ', $outputLength, $errorOutputLength) . SerializedEventCollection::fromEvents($events)->asString();
 
         return pack('J', strlen($payload)) . $payload;
     }
@@ -86,8 +84,11 @@ final class EventStream
      * all visible to the reader — is not consumed, so that the caller can
      * present it again once more bytes have arrived.
      *
-     * A frame whose nonce does not match or whose payload does not decode to
-     * a collection of events taints the stream: it was tampered with or
+     * The events are not unserialized here, but when they are forwarded (see
+     * ResultAggregator).
+     *
+     * A frame whose nonce does not match or whose payload is not a serialized
+     * collection of events taints the stream: it was tampered with or
      * written by an unexpected process, and reading stops at the offending
      * frame. The frames decoded before it are still returned, because the
      * caller may already have forwarded the frames of earlier reads anyway;
@@ -96,7 +97,7 @@ final class EventStream
      *
      * @param ?non-empty-string $nonce
      *
-     * @return array{frames: list<array{events: EventCollection, outputLength: non-negative-int, errorOutputLength: non-negative-int}>, bytesConsumed: non-negative-int, tainted: bool}
+     * @return array{frames: list<array{events: SerializedEventCollection, outputLength: non-negative-int, errorOutputLength: non-negative-int}>, bytesConsumed: non-negative-int, tainted: bool}
      */
     public static function readFrames(string $data, ?string $nonce): array
     {
@@ -142,9 +143,9 @@ final class EventStream
                 return self::tainted($frames, $position);
             }
 
-            $events = @unserialize(substr($verifiedPayload, self::OUTPUT_LENGTHS_BYTES));
+            $events = SerializedEventCollection::fromString(substr($verifiedPayload, self::OUTPUT_LENGTHS_BYTES));
 
-            if (!$events instanceof EventCollection) {
+            if ($events === null) {
                 return self::tainted($frames, $position);
             }
 
@@ -165,10 +166,10 @@ final class EventStream
     }
 
     /**
-     * @param list<array{events: EventCollection, outputLength: non-negative-int, errorOutputLength: non-negative-int}> $frames
-     * @param non-negative-int                                                                                          $bytesConsumed
+     * @param list<array{events: SerializedEventCollection, outputLength: non-negative-int, errorOutputLength: non-negative-int}> $frames
+     * @param non-negative-int                                                                                                    $bytesConsumed
      *
-     * @return array{frames: list<array{events: EventCollection, outputLength: non-negative-int, errorOutputLength: non-negative-int}>, bytesConsumed: non-negative-int, tainted: true}
+     * @return array{frames: list<array{events: SerializedEventCollection, outputLength: non-negative-int, errorOutputLength: non-negative-int}>, bytesConsumed: non-negative-int, tainted: true}
      */
     private static function tainted(array $frames, int $bytesConsumed): array
     {

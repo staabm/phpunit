@@ -24,7 +24,6 @@ use function unlink;
 use function unserialize;
 use function usleep;
 use PHPUnit\Event\Emitter;
-use PHPUnit\Event\EventCollection;
 use PHPUnit\Event\Facade;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Large;
@@ -150,7 +149,7 @@ final class WorkerPoolTest extends TestCase
             $completed[] = $unit;
         };
 
-        $onStreamedEvents = static function (WorkUnit $unit, EventCollection $events): void
+        $onStreamedEvents = static function (WorkUnit $unit, SerializedEventCollection $events): void
         {
         };
 
@@ -292,7 +291,7 @@ final class WorkerPoolTest extends TestCase
             $completed[] = $unit;
         };
 
-        $onStreamedEvents = static function (WorkUnit $unit, EventCollection $events): void
+        $onStreamedEvents = static function (WorkUnit $unit, SerializedEventCollection $events): void
         {
         };
 
@@ -479,7 +478,7 @@ final class WorkerPoolTest extends TestCase
                 {
                     $completed[] = $unit;
                 },
-                static function (WorkUnit $unit, EventCollection $events): void
+                static function (WorkUnit $unit, SerializedEventCollection $events): void
                 {
                 },
                 static function (WorkUnit $unit): bool
@@ -531,7 +530,7 @@ final class WorkerPoolTest extends TestCase
                 {
                     $completed[] = $unit;
                 },
-                static function (WorkUnit $unit, EventCollection $events): void
+                static function (WorkUnit $unit, SerializedEventCollection $events): void
                 {
                 },
                 static function (WorkUnit $unit): bool
@@ -595,7 +594,7 @@ final class WorkerPoolTest extends TestCase
                 {
                     $completed[] = $unit;
                 },
-                static function (WorkUnit $unit, EventCollection $events) use (&$streamed): void
+                static function (WorkUnit $unit, SerializedEventCollection $events) use (&$streamed): void
                 {
                     $streamed++;
                 },
@@ -658,7 +657,7 @@ final class WorkerPoolTest extends TestCase
                 {
                     $completed[] = $unit;
                 },
-                static function (WorkUnit $unit, EventCollection $events): void
+                static function (WorkUnit $unit, SerializedEventCollection $events): void
                 {
                 },
                 static function (WorkUnit $unit): bool
@@ -707,7 +706,7 @@ final class WorkerPoolTest extends TestCase
                 {
                     $completed[] = $unit;
                 },
-                static function (WorkUnit $unit, EventCollection $events): void
+                static function (WorkUnit $unit, SerializedEventCollection $events): void
                 {
                 },
                 static function (WorkUnit $unit): bool
@@ -755,7 +754,7 @@ final class WorkerPoolTest extends TestCase
                 {
                     $completed[] = $unit;
                 },
-                static function (WorkUnit $unit, EventCollection $events): void
+                static function (WorkUnit $unit, SerializedEventCollection $events): void
                 {
                 },
                 static function (WorkUnit $unit): bool
@@ -793,7 +792,7 @@ final class WorkerPoolTest extends TestCase
             static function (CompletedWorkUnit $unit): void
             {
             },
-            static function (WorkUnit $unit, EventCollection $events): void
+            static function (WorkUnit $unit, SerializedEventCollection $events): void
             {
             },
             static function (WorkUnit $unit): bool
@@ -858,7 +857,7 @@ final class WorkerPoolTest extends TestCase
                 {
                     $completed[] = $unit;
                 },
-                static function (WorkUnit $unit, EventCollection $events): void
+                static function (WorkUnit $unit, SerializedEventCollection $events): void
                 {
                 },
                 static function (WorkUnit $unit): bool
@@ -912,7 +911,7 @@ final class WorkerPoolTest extends TestCase
                 {
                     $completed[] = $unit;
                 },
-                static function (WorkUnit $unit, EventCollection $events): void
+                static function (WorkUnit $unit, SerializedEventCollection $events): void
                 {
                 },
                 static function (WorkUnit $unit): bool
@@ -974,7 +973,7 @@ final class WorkerPoolTest extends TestCase
                 {
                     $completed[] = $unit;
                 },
-                static function (WorkUnit $unit, EventCollection $events): void
+                static function (WorkUnit $unit, SerializedEventCollection $events): void
                 {
                 },
                 static function (WorkUnit $unit): bool
@@ -1015,7 +1014,7 @@ final class WorkerPoolTest extends TestCase
                 {
                     $completed[] = $unit;
                 },
-                static function (WorkUnit $unit, EventCollection $events): void
+                static function (WorkUnit $unit, SerializedEventCollection $events): void
                 {
                 },
                 static function (WorkUnit $unit): bool
@@ -1059,7 +1058,7 @@ final class WorkerPoolTest extends TestCase
                 {
                     $completed[] = $unit;
                 },
-                static function (WorkUnit $unit, EventCollection $events): void
+                static function (WorkUnit $unit, SerializedEventCollection $events): void
                 {
                 },
                 static function (WorkUnit $unit): bool
@@ -1104,7 +1103,7 @@ final class WorkerPoolTest extends TestCase
                 {
                     $completed[] = $unit;
                 },
-                static function (WorkUnit $unit, EventCollection $events): void
+                static function (WorkUnit $unit, SerializedEventCollection $events): void
                 {
                 },
                 static function (WorkUnit $unit): bool
@@ -1142,7 +1141,7 @@ final class WorkerPoolTest extends TestCase
             static function (CompletedWorkUnit $unit): void
             {
             },
-            static function (WorkUnit $unit, EventCollection $events): void
+            static function (WorkUnit $unit, SerializedEventCollection $events): void
             {
             },
             static function (WorkUnit $unit): bool
@@ -1159,8 +1158,8 @@ final class WorkerPoolTest extends TestCase
     }
 
     /**
-     * @param list<WorkUnit>                                 $units
-     * @param array<non-negative-int, list<EventCollection>> $streamed
+     * @param list<WorkUnit>                                           $units
+     * @param array<non-negative-int, list<SerializedEventCollection>> $streamed
      *
      * @return list<CompletedWorkUnit>
      */
@@ -1184,7 +1183,7 @@ final class WorkerPoolTest extends TestCase
                 {
                     $completed[] = $unit;
                 },
-                static function (WorkUnit $unit, EventCollection $events) use (&$streamed): void
+                static function (WorkUnit $unit, SerializedEventCollection $events) use (&$streamed): void
                 {
                     if (!isset($streamed[$unit->index()])) {
                         $streamed[$unit->index()] = [];

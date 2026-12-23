@@ -39,7 +39,6 @@ use function trim;
 use function unlink;
 use function unserialize;
 use function var_export;
-use PHPUnit\Event\EventCollection;
 use PHPUnit\Event\Facade as EventFacade;
 use PHPUnit\Event\TestRunner\ChildProcessReason;
 use PHPUnit\Framework\ProcessIsolationException;
@@ -392,7 +391,7 @@ final class PersistentWorker
      * call this repeatedly, sleeping briefly between rounds, until it returns a
      * completed unit.
      *
-     * @param callable(WorkUnit, EventCollection, string, string):void $onStreamedEvents
+     * @param callable(WorkUnit, SerializedEventCollection, string, string):void $onStreamedEvents
      */
     public function poll(callable $onStreamedEvents): ?CompletedWorkUnit
     {
@@ -478,7 +477,7 @@ final class PersistentWorker
      * previous poll are handed to the given callback first, so that the tests
      * that finished before the worker was terminated are reported.
      *
-     * @param callable(WorkUnit, EventCollection, string, string):void $onStreamedEvents
+     * @param callable(WorkUnit, SerializedEventCollection, string, string):void $onStreamedEvents
      */
     public function abort(callable $onStreamedEvents): WorkUnit
     {
@@ -564,7 +563,7 @@ final class PersistentWorker
      * further, and finished() reports the unit as compromised instead of
      * trusting its result.
      *
-     * @return list<array{0: EventCollection, 1: string, 2: string}>
+     * @return list<array{0: SerializedEventCollection, 1: string, 2: string}>
      */
     private function drainStreamedEvents(bool $streamIsComplete): array
     {

@@ -15,14 +15,13 @@ use function fread;
 use function fseek;
 use function ftruncate;
 use function fwrite;
-use function is_array;
-use function is_string;
-use function serialize;
+use function is_int;
+use function pack;
 use function strlen;
+use function substr;
 use function tmpfile;
-use function unserialize;
+use function unpack;
 use Generator;
-use PHPUnit\Event\EventCollection;
 
 /**
  * Keeps the events that units streamed before it is their turn in the release
@@ -54,6 +53,8 @@ use PHPUnit\Event\EventCollection;
  */
 final class EventSpool
 {
+    private const int OUTPUT_LENGTHS_BYTES = 16;
+
     /**
      * @var ?resource
      */
@@ -77,9 +78,9 @@ final class EventSpool
      *
      * @throws WorkerException
      */
-    public function add(int $index, EventCollection $events, string $output, string $errorOutput): void
+    public function add(int $index, SerializedEventCollection $events, string $output, string $errorOutput): void
     {
-        $serializedEvents = serialize([$events, $output, $errorOutput]);
+        $serializedEvents = pack('JJ', strlen($output), strlen($errorOutput)) . $output . $errorOutput . $events->asString();
         $length           = strlen($serializedEvents);
 
         assert($length > 0);
@@ -120,7 +121,7 @@ final class EventSpool
      *
      * @throws WorkerException
      *
-     * @return Generator<int, array{0: EventCollection, 1: string, 2: string}>
+     * @return Generator<int, array{0: SerializedEventCollection, 1: string, 2: string}>
      */
     public function take(int $index): Generator
     {
@@ -155,7 +156,7 @@ final class EventSpool
      *
      * @throws WorkerException
      *
-     * @return array{0: EventCollection, 1: string, 2: string}
+     * @return array{0: SerializedEventCollection, 1: string, 2: string}
      */
     private function read(int $offset, int $length): array
     {
@@ -173,15 +174,24 @@ final class EventSpool
             // @codeCoverageIgnoreEnd
         }
 
-        $eventsAndOutput = unserialize($serializedEvents);
+        $lengths = unpack('Joutput/Jerror', $serializedEvents);
 
-        assert(is_array($eventsAndOutput));
-        assert(isset($eventsAndOutput[0], $eventsAndOutput[1], $eventsAndOutput[2]));
-        assert($eventsAndOutput[0] instanceof EventCollection);
-        assert(is_string($eventsAndOutput[1]));
-        assert(is_string($eventsAndOutput[2]));
+        assert($lengths !== false);
+        assert(isset($lengths['output'], $lengths['error']));
+        assert(is_int($lengths['output']));
+        assert(is_int($lengths['error']));
 
-        return [$eventsAndOutput[0], $eventsAndOutput[1], $eventsAndOutput[2]];
+        $events = SerializedEventCollection::fromString(
+            substr($serializedEvents, self::OUTPUT_LENGTHS_BYTES + $lengths['output'] + $lengths['error']),
+        );
+
+        assert($events !== null);
+
+        return [
+            $events,
+            substr($serializedEvents, self::OUTPUT_LENGTHS_BYTES, $lengths['output']),
+            substr($serializedEvents, self::OUTPUT_LENGTHS_BYTES + $lengths['output'], $lengths['error']),
+        ];
     }
 
     private function emptyFileWhenNothingIsKept(): void

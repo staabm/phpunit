@@ -17,10 +17,12 @@ use PHPUnit\Event\Telemetry\HRTime;
 use PHPUnit\Event\TestRunner\PhpunitWarningTriggered;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Small;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use WeakReference;
 
 #[CoversClass(EventSpool::class)]
+#[UsesClass(SerializedEventCollection::class)]
 #[Small]
 final class EventSpoolTest extends TestCase
 {
@@ -128,7 +130,7 @@ final class EventSpoolTest extends TestCase
     }
 
     /**
-     * @param iterable<array{0: EventCollection, 1: string, 2: string}> $collections
+     * @param iterable<array{0: SerializedEventCollection, 1: string, 2: string}> $collections
      *
      * @return list<string>
      */
@@ -136,7 +138,11 @@ final class EventSpoolTest extends TestCase
     {
         $messages = [];
 
-        foreach (iterator_to_array($collections, false) as [$events, $output, $errorOutput]) {
+        foreach (iterator_to_array($collections, false) as [$serializedEvents, $output, $errorOutput]) {
+            $events = $serializedEvents->events();
+
+            $this->assertNotNull($events);
+
             foreach ($events as $event) {
                 $this->assertInstanceOf(PhpunitWarningTriggered::class, $event);
 
@@ -147,7 +153,7 @@ final class EventSpoolTest extends TestCase
         return $messages;
     }
 
-    private function events(string $message): EventCollection
+    private function events(string $message): SerializedEventCollection
     {
         $events = new EventCollection;
 
@@ -179,6 +185,6 @@ final class EventSpoolTest extends TestCase
             ),
         );
 
-        return $events;
+        return SerializedEventCollection::fromEvents($events);
     }
 }

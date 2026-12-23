@@ -153,6 +153,14 @@ final class ResultAggregator
     private array $forwardedStreamedEvents = [];
 
     /**
+     * The indexes of the units that streamed events which could not be
+     * unserialized.
+     *
+     * @var array<non-negative-int, true>
+     */
+    private array $undecodableStreams = [];
+
+    /**
      * What the forwarded streamed frames of each in-flight unit have already
      * reported: the ids of the tests whose outcome was reported, and the
      * test-suite envelopes that were opened but not yet closed, outermost
@@ -313,7 +321,7 @@ final class ResultAggregator
      *
      * @param non-negative-int $index
      */
-    public function addStreamedEvents(int $index, EventCollection $events, string $output = '', string $errorOutput = ''): void
+    public function addStreamedEvents(int $index, SerializedEventCollection $events, string $output = '', string $errorOutput = ''): void
     {
         // Events that arrive after the collected results have called for the
         // run to stop are buffered rather than forwarded; the release
@@ -322,7 +330,7 @@ final class ResultAggregator
         if ($index === $this->nextIndex && !($this->shouldStop)()) {
             $this->forwardedStreamedEvents[$index] = true;
 
-            $this->forwardFrame($index, $events, $output, $errorOutput);
+            $this->forwardStreamedFrame($index, $events, $output, $errorOutput);
 
             return;
         }
@@ -440,8 +448,33 @@ final class ResultAggregator
         $this->forwardedStreamedEvents[$index] = true;
 
         foreach ($this->streamedEvents->take($index) as [$events, $output, $errorOutput]) {
-            $this->forwardFrame($index, $events, $output, $errorOutput);
+            $this->forwardStreamedFrame($index, $events, $output, $errorOutput);
         }
+    }
+
+    /**
+     * The events of a frame are unserialized here, and not before. When this
+     * fails, the unit is not trusted: nothing further that it streamed is
+     * forwarded, and the tests that have not been reported yet are reported
+     * as errored when the unit is released (see forward()).
+     *
+     * @param non-negative-int $index
+     */
+    private function forwardStreamedFrame(int $index, SerializedEventCollection $serializedEvents, string $output, string $errorOutput): void
+    {
+        if (isset($this->undecodableStreams[$index])) {
+            return;
+        }
+
+        $events = $serializedEvents->events();
+
+        if ($events === null) {
+            $this->undecodableStreams[$index] = true;
+
+            return;
+        }
+
+        $this->forwardFrame($index, $events, $output, $errorOutput);
     }
 
     /**
@@ -634,6 +667,17 @@ final class ResultAggregator
             if ($completed->output() !== '') {
                 $message .= "\n\n" . $completed->output();
             }
+
+            $this->reportTestsWithoutResult($completed, $message);
+
+            return;
+        }
+
+        if (isset($this->undecodableStreams[$completed->unit()->index()])) {
+            $message = sprintf(
+                'The event stream of the worker process running %s was tampered with or written by an unexpected process',
+                $completed->unit()->name(),
+            );
 
             $this->reportTestsWithoutResult($completed, $message);
 

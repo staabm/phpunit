@@ -12,7 +12,9 @@ namespace PHPUnit\Runner\Parallel;
 use function hrtime;
 use function in_array;
 use function serialize;
+use function substr;
 use PHPUnit\Event\Code\Test as CodeTest;
+use PHPUnit\Event\Code\TestMethod;
 use PHPUnit\Event\Code\TestMethodBuilder;
 use PHPUnit\Event\Code\Throwable as CodeThrowable;
 use PHPUnit\Event\Emitter;
@@ -33,6 +35,7 @@ use PHPUnit\Event\TestSuite\TestSuite as TestSuiteValue;
 use PHPUnit\Event\TestSuite\TestSuiteBuilder;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Small;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\DataProviderTestSuite;
 use PHPUnit\Framework\TestCase;
@@ -50,6 +53,7 @@ use WeakReference;
 #[UsesClass(TestClassWorkUnit::class)]
 #[UsesClass(CompletedWorkUnit::class)]
 #[UsesClass(EventSpool::class)]
+#[UsesClass(SerializedEventCollection::class)]
 #[Small]
 final class ResultAggregatorTest extends TestCase
 {
@@ -346,7 +350,7 @@ final class ResultAggregatorTest extends TestCase
         $emitter->expects($this->never())->method('testSuiteStarted');
         $emitter->expects($this->once())
             ->method('testSuiteFinished')
-            ->with($this->identicalTo($suiteValue));
+            ->with($this->equalTo($suiteValue));
         $emitter->expects($this->once())->method('testPreparationStarted');
         $emitter->expects($this->once())->method('childProcessErrored');
         $emitter->expects($this->once())->method('testFinished');
@@ -372,7 +376,7 @@ final class ResultAggregatorTest extends TestCase
         $frame->add(new TestSuiteStarted($this->telemetryInfo(), $suiteValue));
         $frame->add(new TestFinished($this->telemetryInfo(), TestMethodBuilder::fromTestCase($reported), 1));
 
-        $aggregator->addStreamedEvents(0, $frame);
+        $aggregator->addStreamedEvents(0, SerializedEventCollection::fromEvents($frame));
 
         $aggregator->add(
             CompletedWorkUnit::fromCrash(
@@ -447,7 +451,7 @@ final class ResultAggregatorTest extends TestCase
         $frame->add(new TestSuiteStarted($this->telemetryInfo(), $suiteValue));
         $frame->add(new TestFinished($this->telemetryInfo(), TestMethodBuilder::fromTestCase($reported), 1));
 
-        $aggregator->addStreamedEvents(0, $frame);
+        $aggregator->addStreamedEvents(0, SerializedEventCollection::fromEvents($frame));
 
         $aggregator->add(
             CompletedWorkUnit::fromCrash(
@@ -493,7 +497,7 @@ final class ResultAggregatorTest extends TestCase
         $frame->add(new TestSuiteStarted($this->telemetryInfo(), TestSuiteBuilder::from($frameworkSuite)));
         $frame->add(new TestFinished($this->telemetryInfo(), TestMethodBuilder::fromTestCase($finished), 1));
 
-        $aggregator->addStreamedEvents(0, $frame);
+        $aggregator->addStreamedEvents(0, SerializedEventCollection::fromEvents($frame));
 
         $aggregator->add(
             CompletedWorkUnit::fromAbortionByTimeLimit(
@@ -530,7 +534,7 @@ final class ResultAggregatorTest extends TestCase
         $frame->add(new TestSuiteStarted($this->telemetryInfo(), TestSuiteBuilder::from($frameworkSuite)));
         $frame->add(new TestFinished($this->telemetryInfo(), TestMethodBuilder::fromTestCase($finished), 1));
 
-        $aggregator->addStreamedEvents(0, $frame);
+        $aggregator->addStreamedEvents(0, SerializedEventCollection::fromEvents($frame));
 
         $aggregator->add(
             CompletedWorkUnit::fromAbortionByTimeLimit(
@@ -576,7 +580,7 @@ final class ResultAggregatorTest extends TestCase
         $frame->add(new TestSuiteStarted($this->telemetryInfo(), $suiteValue));
         $frame->add(new TestFinished($this->telemetryInfo(), TestMethodBuilder::fromTestCase($lastAttempt), 1));
 
-        $aggregator->addStreamedEvents(0, $frame);
+        $aggregator->addStreamedEvents(0, SerializedEventCollection::fromEvents($frame));
 
         $aggregator->add(
             CompletedWorkUnit::fromCrash(
@@ -649,7 +653,7 @@ final class ResultAggregatorTest extends TestCase
         $frame->add(new TestFinished($this->telemetryInfo(), TestMethodBuilder::fromTestCase($firstCase), 1));
         $frame->add(new TestFinished($this->telemetryInfo(), TestMethodBuilder::fromTestCase($secondCase), 1));
 
-        $aggregator->addStreamedEvents(0, $frame);
+        $aggregator->addStreamedEvents(0, SerializedEventCollection::fromEvents($frame));
 
         $aggregator->add(
             CompletedWorkUnit::fromCrash(
@@ -697,7 +701,7 @@ final class ResultAggregatorTest extends TestCase
         $emitter->expects($this->once())->method('testRunnerTriggeredPhpunitWarning');
         $emitter->expects($this->once())
             ->method('testSuiteFinished')
-            ->with($this->identicalTo($classValue))
+            ->with($this->equalTo($classValue))
             ->seal();
 
         $forwarded = [];
@@ -711,7 +715,7 @@ final class ResultAggregatorTest extends TestCase
         $frame->add(new TestFinished($this->telemetryInfo(), TestMethodBuilder::fromTestCase($providerCase), 1));
         $frame->add(new TestSuiteFinishedEvent($this->telemetryInfo(), $providerValue));
 
-        $aggregator->addStreamedEvents(0, $frame);
+        $aggregator->addStreamedEvents(0, SerializedEventCollection::fromEvents($frame));
 
         $aggregator->add(
             CompletedWorkUnit::fromCrash(
@@ -965,7 +969,7 @@ final class ResultAggregatorTest extends TestCase
 
         // The unit at index 0 is what the ordered output waits for, so the
         // events it streams while it is still running are forwarded live.
-        $aggregator->addStreamedEvents(0, $this->events('first test of unit 0'));
+        $aggregator->addStreamedEvents(0, SerializedEventCollection::fromEvents($this->events('first test of unit 0')));
 
         $this->assertSame(['first test of unit 0'], $forwarded);
     }
@@ -990,7 +994,7 @@ final class ResultAggregatorTest extends TestCase
 
         // The unit at index 1 streams events while the unit at index 0 is
         // still running; they must be held back.
-        $aggregator->addStreamedEvents(1, $this->events('first test of unit 1'));
+        $aggregator->addStreamedEvents(1, SerializedEventCollection::fromEvents($this->events('first test of unit 1')));
 
         $this->assertSame([], $forwarded);
 
@@ -1000,7 +1004,7 @@ final class ResultAggregatorTest extends TestCase
         // on are forwarded live.
         $aggregator->add(CompletedWorkUnit::fromCrash(new TestClassWorkUnit(0, WorkerFirstTest::class, [])));
 
-        $aggregator->addStreamedEvents(1, $this->events('second test of unit 1'));
+        $aggregator->addStreamedEvents(1, SerializedEventCollection::fromEvents($this->events('second test of unit 1')));
 
         $this->assertCount(3, $forwarded);
         $this->assertStringContainsString(WorkerFirstTest::class, $forwarded[0]);
@@ -1014,7 +1018,7 @@ final class ResultAggregatorTest extends TestCase
 
         $aggregator = $this->aggregatorObservedThrough($forwarded, $this->createStub(Emitter::class));
 
-        $aggregator->addStreamedEvents(0, $this->events('first test of unit 0'), "output of unit 0\n");
+        $aggregator->addStreamedEvents(0, SerializedEventCollection::fromEvents($this->events('first test of unit 0')), "output of unit 0\n");
 
         $this->assertSame(['first test of unit 0'], $forwarded);
 
@@ -1034,7 +1038,7 @@ final class ResultAggregatorTest extends TestCase
 
         $aggregator = $this->aggregatorObservedThrough($forwarded, $emitter);
 
-        $aggregator->addStreamedEvents(1, $this->events('first test of unit 1'), "output of unit 1\n");
+        $aggregator->addStreamedEvents(1, SerializedEventCollection::fromEvents($this->events('first test of unit 1')), "output of unit 1\n");
 
         $this->assertSame('', $this->output());
 
@@ -1077,7 +1081,7 @@ final class ResultAggregatorTest extends TestCase
         $printed    = [];
         $aggregator = $this->aggregator($this->createStub(Emitter::class), null, $standardError);
 
-        $aggregator->addStreamedEvents(0, $this->events('first test of unit 0'), "output\n", "error output\n");
+        $aggregator->addStreamedEvents(0, SerializedEventCollection::fromEvents($this->events('first test of unit 0')), "output\n", "error output\n");
 
         $nonce = 'abc';
 
@@ -1119,8 +1123,8 @@ final class ResultAggregatorTest extends TestCase
         // The run is to stop once the first test of the unit at index 1 has
         // been forwarded: what its worker wrote after that belongs to a test
         // that a sequential run would not have run.
-        $aggregator->addStreamedEvents(1, $this->events('first test of unit 1'), "before the first test\n");
-        $aggregator->addStreamedEvents(1, $this->events('second test of unit 1'), "before the second test\n");
+        $aggregator->addStreamedEvents(1, SerializedEventCollection::fromEvents($this->events('first test of unit 1')), "before the first test\n");
+        $aggregator->addStreamedEvents(1, SerializedEventCollection::fromEvents($this->events('second test of unit 1')), "before the second test\n");
 
         $aggregator->add(CompletedWorkUnit::fromCrash(new TestClassWorkUnit(0, WorkerFirstTest::class, [])));
 
@@ -1135,7 +1139,7 @@ final class ResultAggregatorTest extends TestCase
 
         $aggregator = $this->aggregatorObservedThrough($forwarded, $this->createStub(Emitter::class));
 
-        $events    = $this->events('first test of unit 1');
+        $events    = SerializedEventCollection::fromEvents($this->events('first test of unit 1'));
         $reference = WeakReference::create($events);
 
         $aggregator->addStreamedEvents(1, $events);
@@ -1144,6 +1148,55 @@ final class ResultAggregatorTest extends TestCase
 
         $this->assertNull($reference->get());
         $this->assertSame([], $forwarded);
+    }
+
+    #[TestWith([0], 'live')]
+    #[TestWith([1], 'after the unit has waited for its turn')]
+    public function testReportsTheTestsOfAUnitWhoseStreamedEventsCannotBeUnserializedAsErrored(int $index): void
+    {
+        $forwarded = [];
+        $errored   = [];
+
+        $emitter = $this->createMock(Emitter::class);
+
+        $emitter->method('testErrored')->willReturnCallback(
+            static function (TestMethod $test, CodeThrowable $throwable) use (&$errored): void
+            {
+                $errored[$test->id()] = $throwable->message();
+            },
+        );
+
+        $aggregator = $this->aggregatorObservedThrough($forwarded, $emitter);
+
+        $undecodable = SerializedEventCollection::fromString(
+            substr(SerializedEventCollection::fromEvents($this->events('undecodable'))->asString(), 0, -10),
+        );
+
+        $this->assertNotNull($undecodable);
+
+        $aggregator->addStreamedEvents($index, $undecodable);
+        $aggregator->addStreamedEvents($index, SerializedEventCollection::fromEvents($this->events('after undecodable')));
+
+        $aggregator->add(
+            CompletedWorkUnit::fromEnvelope(
+                new TestClassWorkUnit($index, WorkerFirstTest::class, [new WorkerFirstTest('testStartsTheProcessLocalCounter')]),
+                'nonce',
+                'nonce',
+            ),
+        );
+
+        if ($index === 1) {
+            $this->assertSame([], $errored);
+
+            $aggregator->add(CompletedWorkUnit::fromCrash(new TestClassWorkUnit(0, WorkerSecondTest::class, [])));
+        }
+
+        $this->assertSame([], $forwarded);
+        $this->assertCount(1, $errored);
+        $this->assertStringContainsString(
+            'The event stream of the worker process running ' . WorkerFirstTest::class . ' was tampered with',
+            $errored[WorkerFirstTest::class . '::testStartsTheProcessLocalCounter'],
+        );
     }
 
     public function testForwardsTheStreamedEventsOfACrashedUnitBeforeReportingTheCrash(): void
@@ -1166,7 +1219,7 @@ final class ResultAggregatorTest extends TestCase
 
         // The unit at index 1 streams the events of a test that completed and
         // then crashes, all while the unit at index 0 is still running.
-        $aggregator->addStreamedEvents(1, $this->events('completed test of unit 1'));
+        $aggregator->addStreamedEvents(1, SerializedEventCollection::fromEvents($this->events('completed test of unit 1')));
         $aggregator->add(CompletedWorkUnit::fromCrash(new TestClassWorkUnit(1, WorkerSecondTest::class, [])));
 
         $this->assertSame([], $forwarded);
@@ -1200,14 +1253,14 @@ final class ResultAggregatorTest extends TestCase
         // The unit at index 1 streamed an event, buffered behind index 0,
         // and then its worker crashed: the retry is allowed, and the crashed
         // attempt's buffered event is discarded.
-        $aggregator->addStreamedEvents(1, $this->events('first attempt'));
+        $aggregator->addStreamedEvents(1, SerializedEventCollection::fromEvents($this->events('first attempt')));
 
         $this->assertTrue($aggregator->discardStreamedEventsFor(1));
 
         // The retry streams its own event and both units finish (as crashes,
         // whose reports mark their places in the forwarded sequence): the
         // discarded event must not appear, the retry's event must.
-        $aggregator->addStreamedEvents(1, $this->events('second attempt'));
+        $aggregator->addStreamedEvents(1, SerializedEventCollection::fromEvents($this->events('second attempt')));
 
         $aggregator->add(CompletedWorkUnit::fromCrash(new TestClassWorkUnit(0, WorkerFirstTest::class, [])));
         $aggregator->add(CompletedWorkUnit::fromCrash(new TestClassWorkUnit(1, WorkerSecondTest::class, [])));
@@ -1226,7 +1279,7 @@ final class ResultAggregatorTest extends TestCase
 
         // The unit at index 0 is next in suite order, so its streamed events
         // were forwarded live; re-running it would report them twice.
-        $aggregator->addStreamedEvents(0, $this->events('already reported'));
+        $aggregator->addStreamedEvents(0, SerializedEventCollection::fromEvents($this->events('already reported')));
 
         $this->assertSame(['already reported'], $forwarded);
         $this->assertFalse($aggregator->discardStreamedEventsFor(0));
@@ -1290,7 +1343,7 @@ final class ResultAggregatorTest extends TestCase
         // One frame carries both tests of the unit, and the envelope that closes
         // it: the run stops between the two tests, as the sequential runner
         // does, but the envelope is closed all the same.
-        $aggregator->addStreamedEvents(0, $this->collectedUnitEvents());
+        $aggregator->addStreamedEvents(0, SerializedEventCollection::fromEvents($this->collectedUnitEvents()));
 
         $this->assertSame(
             ['suite started', 'first test', 'suite finished'],
@@ -1335,7 +1388,7 @@ final class ResultAggregatorTest extends TestCase
         $events->add(new TestSuiteFinishedEvent($this->telemetryInfo(), TestSuiteBuilder::from($providerSuite)));
         $events->add(new TestSuiteFinishedEvent($this->telemetryInfo(), TestSuiteBuilder::from($classSuite)));
 
-        $aggregator->addStreamedEvents(0, $events);
+        $aggregator->addStreamedEvents(0, SerializedEventCollection::fromEvents($events));
 
         // The envelope of the data provider was opened by an event that was not
         // forwarded, so the event that closes it is not forwarded either; the
@@ -1387,7 +1440,7 @@ final class ResultAggregatorTest extends TestCase
         $frame->add(new PhpunitWarningTriggered($this->telemetryInfo(), 'first test'));
         $frame->add(new TestFinished($this->telemetryInfo(), TestMethodBuilder::fromTestCase($reported), 1));
 
-        $aggregator->addStreamedEvents(1, $frame);
+        $aggregator->addStreamedEvents(1, SerializedEventCollection::fromEvents($frame));
 
         $aggregator->add(
             CompletedWorkUnit::fromCrash(
@@ -1424,7 +1477,7 @@ final class ResultAggregatorTest extends TestCase
         // with the very suite that opened it.
         $emitter->expects($this->once())
             ->method('testSuiteFinished')
-            ->with($this->identicalTo($suiteValue))
+            ->with($this->equalTo($suiteValue))
             ->seal();
 
         $aggregator = $this->aggregator($emitter);
@@ -1434,7 +1487,7 @@ final class ResultAggregatorTest extends TestCase
         $frame->add(new TestSuiteStarted($this->telemetryInfo(), $suiteValue));
         $frame->add(new TestFinished($this->telemetryInfo(), TestMethodBuilder::fromTestCase($test), 1));
 
-        $aggregator->addStreamedEvents(0, $frame);
+        $aggregator->addStreamedEvents(0, SerializedEventCollection::fromEvents($frame));
 
         $aggregator->closeOpenEnvelopes();
         $aggregator->closeOpenEnvelopes();
@@ -1496,13 +1549,13 @@ final class ResultAggregatorTest extends TestCase
             },
         );
 
-        $aggregator->addStreamedEvents(0, $this->events('before the stop'));
+        $aggregator->addStreamedEvents(0, SerializedEventCollection::fromEvents($this->events('before the stop')));
 
         $this->assertSame(['before the stop'], $forwarded);
 
         $shouldStop = true;
 
-        $aggregator->addStreamedEvents(0, $this->events('after the stop'));
+        $aggregator->addStreamedEvents(0, SerializedEventCollection::fromEvents($this->events('after the stop')));
 
         $this->assertSame(['before the stop'], $forwarded);
     }

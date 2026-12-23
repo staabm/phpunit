@@ -189,7 +189,7 @@ final class EventStreamTest extends TestCase
     }
 
     /**
-     * @param list<array{events: EventCollection, outputLength: non-negative-int, errorOutputLength: non-negative-int}> $frames
+     * @param list<array{events: SerializedEventCollection, outputLength: non-negative-int, errorOutputLength: non-negative-int}> $frames
      *
      * @return list<string>
      */
@@ -198,7 +198,11 @@ final class EventStreamTest extends TestCase
         $messages = [];
 
         foreach ($frames as $frame) {
-            foreach ($frame['events'] as $event) {
+            $events = $frame['events']->events();
+
+            $this->assertNotNull($events);
+
+            foreach ($events as $event) {
                 $this->assertInstanceOf(PhpunitWarningTriggered::class, $event);
 
                 $messages[] = $event->message();
